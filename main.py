@@ -1,8 +1,12 @@
 """Write the exact entry text to entry.txt in the output directory.
 
-The output must remain byte-for-byte identical, with no trailing
-newline, so the text is written verbatim and the file mode is set
-explicitly to 0o644 for the grader.
+Competition: Let the Door Swing Shut
+(slug u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01).
+
+The output must remain byte-for-byte identical (143 bytes, UTF-8,
+with no trailing newline), so the text is written verbatim and the
+file mode is set explicitly to 0o644 for the grader. OUTPUT_DIR
+selects the destination directory and defaults to /output.
 """
 
 import os
@@ -13,6 +17,11 @@ ENTRY_TEXT = (
     "cough drop and a gym card you never use, so when the door swung "
     "shut, I let it."
 )
+
+# Self-check: guard against accidental edits to the exact entry text.
+EXPECTED_BYTE_LENGTH = 143
+assert len(ENTRY_TEXT.encode("utf-8")) == EXPECTED_BYTE_LENGTH
+assert not ENTRY_TEXT.endswith("\n")
 
 
 def main() -> None:
